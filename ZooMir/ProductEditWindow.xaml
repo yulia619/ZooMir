@@ -1,0 +1,65 @@
+﻿<Window x:Class="ZooMir.ProductEditWindow" 
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" 
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" 
+        Title="ЗооМир — Товар" Height="740" Width="850" MinHeight="600" MinWidth="760" WindowStartupLocation="CenterOwner" Background="#F6FBF6">
+    <DockPanel>
+        <Border DockPanel.Dock="Top" Background="#2E7D32" Padding="16">
+            <TextBlock x:Name="WindowTitle" Text="Добавление товара" FontSize="24" Foreground="White"/>
+        </Border>
+        <StackPanel DockPanel.Dock="Bottom" Margin="15">
+            <TextBlock x:Name="MessageText" Foreground="#26352A" TextWrapping="Wrap" Margin="0,0,0,8"/>
+            <WrapPanel HorizontalAlignment="Right">
+                <Button Content="Сохранить" Width="140" Click="Save_Click"/>
+                <Button Content="Отмена" Width="110" Style="{StaticResource SecondaryButton}" Click="Cancel_Click"/>
+            </WrapPanel>
+        </StackPanel>
+        <ScrollViewer VerticalScrollBarVisibility="Auto">
+            <Grid Margin="20">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="300"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+                <StackPanel Margin="0,0,20,0">
+                    <Border Background="White" BorderBrush="#E8F5E9" BorderThickness="1" CornerRadius="7" Padding="12">
+                        <Image x:Name="PreviewImage" Height="270" Stretch="Uniform"/>
+                    </Border>
+                    <Button Content="Выбрать фотографию" Click="SelectImage_Click" Margin="0,12,0,8"/>
+                    <TextBlock Text="Путь к изображению"/>
+                    <TextBox x:Name="ImagePathBox" IsReadOnly="True" TextWrapping="Wrap"/>
+                    <TextBlock Text="Допустимые форматы: JPG, JPEG, PNG. Размер до 10 МБ." Foreground="#26352A" TextWrapping="Wrap"/>
+                    <CheckBox x:Name="ActiveBox" Content="Доступен для продажи" IsChecked="True" Margin="0,15"/>
+                </StackPanel>
+                <StackPanel Grid.Column="1">
+                    <TextBlock Text="Артикул"/>
+                    <TextBox x:Name="ArticleBox" MaxLength="30"/>
+                    <TextBlock Text="Наименование товара"/>
+                    <TextBox x:Name="ProductNameBox" MaxLength="200"/>
+                    <TextBlock Text="Категория"/>
+                    <ComboBox x:Name="CategoryBox" DisplayMemberPath="Name" SelectedValuePath="ID"/>
+                    <TextBlock Text="Производитель"/>
+                    <ComboBox x:Name="ManufacturerBox" DisplayMemberPath="Name" SelectedValuePath="ID"/>
+                    <TextBlock Text="Поставщик"/>
+                    <ComboBox x:Name="SupplierBox" DisplayMemberPath="Name" SelectedValuePath="ID"/>
+                    <TextBlock Text="Для какого животного"/>
+                    <TextBox x:Name="AnimalTypeBox" MaxLength="50"/>
+                    <TextBlock Text="Описание товара"/>
+                    <TextBox x:Name="DescriptionBox" MaxLength="500" AcceptsReturn="True" TextWrapping="Wrap" MinHeight="80"/>
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <StackPanel Margin="0,0,10,0">
+                            <TextBlock Text="Цена, руб."/>
+                            <TextBox x:Name="PriceBox" MaxLength="11"/>
+                        </StackPanel>
+                        <StackPanel Grid.Column="1">
+                            <TextBlock Text="Количество на складе"/>
+                            <TextBox x:Name="StockBox" MaxLength="10"/>
+                        </StackPanel>
+                    </Grid>
+                </StackPanel>
+            </Grid>
+        </ScrollViewer>
+    </DockPanel>
+</Window>

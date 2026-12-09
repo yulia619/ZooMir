@@ -1,0 +1,73 @@
+﻿<Window x:Class="ZooMir.CheckoutWindow" 
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" 
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" 
+        Title="ЗооМир — Оформление заказа" Height="680" Width="900" WindowStartupLocation="CenterOwner" ResizeMode="NoResize" Background="{StaticResource PageBackground}">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="75"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="100"/>
+        </Grid.RowDefinitions>
+        <Border Background="{StaticResource MainGreen}" Padding="20">
+            <TextBlock Text="Оформление заказа" FontSize="27" Foreground="White" VerticalAlignment="Center"/>
+        </Border>
+        <Grid Grid.Row="1" Margin="25">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="25"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+            <StackPanel>
+                <TextBlock Text="Данные покупателя" FontSize="20" Foreground="{StaticResource MainGreen}" Margin="0,0,0,12"/>
+                <TextBlock Text="Покупатель"/>
+                <TextBox x:Name="CustomerBox" IsReadOnly="True"/>
+                <TextBlock Text="Телефон"/>
+                <TextBox x:Name="PhoneBox" IsReadOnly="True"/>
+                <TextBlock Text="Способ доставки"/>
+                <ComboBox x:Name="DeliveryBox" SelectedIndex="0" SelectionChanged="Delivery_Changed">
+                    <ComboBoxItem Content="Курьер"/>
+                    <ComboBoxItem Content="Самовывоз"/>
+                </ComboBox>
+                <TextBlock Text="Адрес доставки"/>
+                <TextBox x:Name="AddressBox" MaxLength="250" Height="65" AcceptsReturn="True" TextWrapping="Wrap" VerticalContentAlignment="Top"/>
+                <TextBlock Text="Способ оплаты"/>
+                <ComboBox x:Name="PaymentBox" SelectedIndex="0">
+                    <ComboBoxItem Content="Картой при получении"/>
+                    <ComboBoxItem Content="Наличными при получении"/>
+                </ComboBox>
+                <TextBlock Text="Комментарий к заказу"/>
+                <TextBox x:Name="CommentBox" MaxLength="250" Height="60" AcceptsReturn="True" TextWrapping="Wrap" VerticalContentAlignment="Top"/>
+            </StackPanel>
+            <Grid Grid.Column="2">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+                <TextBlock Text="Состав заказа" FontSize="20" Foreground="{StaticResource MainGreen}" Margin="0,0,0,12"/>
+                <DataGrid x:Name="OrderGrid" Grid.Row="1" RowHeight="55">
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Header="Товар" Binding="{Binding ProductName}" Width="*"/>
+                        <DataGridTextColumn Header="Кол-во" Binding="{Binding Quantity}" Width="65"/>
+                        <DataGridTextColumn Header="Сумма, руб." Binding="{Binding TotalAmount, StringFormat=N2}" Width="115"/>
+                    </DataGrid.Columns>
+                </DataGrid>
+                <Border Grid.Row="2" Background="{StaticResource LightGreen}" CornerRadius="5" Padding="15" Margin="0,12,0,0">
+                    <StackPanel>
+                        <TextBlock x:Name="QuantityText" FontSize="15"/>
+                        <TextBlock x:Name="TotalText" FontSize="25" Foreground="{StaticResource MainGreen}" Margin="0,8,0,0"/>
+                    </StackPanel>
+                </Border>
+            </Grid>
+        </Grid>
+        <Border Grid.Row="2" Background="{StaticResource LightGreen}" Padding="15,5">
+            <StackPanel>
+                <TextBlock x:Name="MessageText" TextAlignment="Center" Margin="0,5"/>
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                    <Button x:Name="ConfirmButton" Content="Подтвердить заказ" Width="190" Click="Confirm_Click"/>
+                    <Button Content="Отмена" Width="120" Style="{StaticResource SecondaryButton}" Click="Cancel_Click"/>
+                </StackPanel>
+            </StackPanel>
+        </Border>
+    </Grid>
+</Window>

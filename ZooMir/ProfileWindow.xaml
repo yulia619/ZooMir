@@ -1,0 +1,29 @@
+﻿<Window x:Class="ZooMir.ProfileWindow" 
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" 
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" 
+        Title="ЗооМир — Данные покупателя" Height="620" Width="560" WindowStartupLocation="CenterOwner" ResizeMode="NoResize" Background="#F6FBF6">
+    <DockPanel>
+        <Border DockPanel.Dock="Top" Background="#2E7D32" Padding="18">
+            <TextBlock x:Name="TitleText" Text="Личный кабинет" Foreground="White" FontSize="24"/>
+        </Border>
+        <StackPanel DockPanel.Dock="Bottom" Orientation="Horizontal" HorizontalAlignment="Right" Margin="15">
+            <Button Content="Сохранить" Width="130" Click="Save_Click"/>
+            <Button Content="Отмена" Width="110" Style="{StaticResource SecondaryButton}" Click="Cancel_Click"/>
+        </StackPanel>
+        <ScrollViewer VerticalScrollBarVisibility="Auto">
+            <StackPanel Margin="25">
+                <TextBlock Text="Фамилия, имя, отчество"/>
+                <TextBox x:Name="FullNameBox" MaxLength="150"/>
+                <TextBlock Text="Логин"/>
+                <TextBox x:Name="LoginBox" IsReadOnly="True"/>
+                <TextBlock Text="Телефон"/>
+                <TextBox x:Name="PhoneBox" MaxLength="20"/>
+                <TextBlock Text="Электронная почта"/>
+                <TextBox x:Name="EmailBox" MaxLength="100"/>
+                <TextBlock Text="Адрес доставки"/>
+                <TextBox x:Name="AddressBox" MaxLength="250" MinHeight="65" TextWrapping="Wrap" AcceptsReturn="True"/>
+                <TextBlock x:Name="MessageText" Foreground="#26352A" TextWrapping="Wrap" Margin="0,10,0,0"/>
+            </StackPanel>
+        </ScrollViewer>
+    </DockPanel>
+</Window>

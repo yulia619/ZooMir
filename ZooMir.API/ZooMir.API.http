@@ -1,0 +1,6 @@
+@ZooMir.API_HostAddress = http://localhost:5194
+
+GET {{ZooMir.API_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
