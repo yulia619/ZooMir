@@ -7,6 +7,8 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ZooMir", "ZooMir\ZooMir.csp
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ZooMir.API", "ZooMir.API\ZooMir.API.csproj", "{1E99289C-EA88-49D0-AE45-056F1CCBDC7A}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ZooMir.API.Tests", "ZooMir.API.Tests\ZooMir.API.Tests.csproj", "{707B50E4-0A24-42DB-87CC-90729439AD47}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -21,6 +23,10 @@ Global
 		{1E99289C-EA88-49D0-AE45-056F1CCBDC7A}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{1E99289C-EA88-49D0-AE45-056F1CCBDC7A}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{1E99289C-EA88-49D0-AE45-056F1CCBDC7A}.Release|Any CPU.Build.0 = Release|Any CPU
+		{707B50E4-0A24-42DB-87CC-90729439AD47}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{707B50E4-0A24-42DB-87CC-90729439AD47}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{707B50E4-0A24-42DB-87CC-90729439AD47}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{707B50E4-0A24-42DB-87CC-90729439AD47}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
